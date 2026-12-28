@@ -1923,7 +1923,7 @@ function match(i,ans){const A=words(ans),q=A.join('');if(!q)return null;const L=
  // a small typo counts, but never a real word from any list (Zambia is not a typo for Gambia)
  KNOWN??=new Set(CARDS.know.flatMap((c,j)=>[...words(c[2]),...bank(j).flatMap(e=>e.k.flatMap(k=>k.w))]));
  const fz=w=>A.includes(w)||A.some(a=>!KNOWN.has(a)&&typo(a,w));
- for(const e of L)for(const k of e.k){const v=k.w.length*100-Math.min(99,dist(z,k.r));if(v>sc&&k.w.every(fz)){best=e.n;sc=v}}
+ for(const e of L)for(const k of e.k){let h=0;while(h<z.length&&z[h]==k.r[h])h++;const v=k.w.length*100-Math.min(90,dist(z,k.r))+h/50+k.r.length/5000;if(v>sc&&k.w.every(fz)){best=e.n;sc=v}}
  return best}
 function judge(id){const seen=new Set();return items(S.a[id]).map((x,i)=>{const hit=match(S.card,x),dup=!!hit&&seen.has(hit);if(hit)seen.add(hit);const auto=!!hit&&!dup,k=id+':'+i;return{x,k,hit,dup,on:auto!=!!S.x[k]}})}
 self.gameTest={match:(n,a)=>match(CARDS.know.findIndex(c=>+c[0]==n),a)};
